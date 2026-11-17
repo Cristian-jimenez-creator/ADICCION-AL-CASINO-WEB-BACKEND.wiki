@@ -1,0 +1,1 @@
+Welcome to the SIMULADOR-PARA-ADICTOS-AL-CASINO-WEB wiki!
