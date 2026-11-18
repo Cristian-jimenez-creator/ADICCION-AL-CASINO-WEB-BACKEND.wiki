@@ -66,3 +66,4 @@ No se han confirmado criterios de rendimiento, disponibilidad, seguridad, privac
 
 usuario de mongoDB: simulador_backend
 contraseña ee mongoDB: q1Y1smRBnkf7Cmaa
+URL de mongoDB:mongodb+srv://simulador_backend:<db_password>@cluster0.qn5mrhd.mongodb.net/
