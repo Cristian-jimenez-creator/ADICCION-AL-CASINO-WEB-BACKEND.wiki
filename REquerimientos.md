@@ -65,5 +65,5 @@ El límite de 90 minutos, las reglas de créditos, las apuestas, los juegos, los
 No se han confirmado criterios de rendimiento, disponibilidad, seguridad, privacidad, accesibilidad, compatibilidad, copias de respaldo, retención de datos ni tecnologías. Todos quedan **Por definir**; este documento no les asigna valores ni herramientas.
 
 usuario de mongoDB: simulador_backend
-contraseña ee mongoDB: q1Y1smRBnkf7Cmaa
+contraseña ee mongoDB: r1NIw9dD80zgzKtT
 URL de mongoDB:mongodb+srv://simulador_backend:<db_password>@cluster0.qn5mrhd.mongodb.net/
