@@ -1,90 +1,68 @@
 # Requisitos del simulador web con créditos ficticios
 
-**Revisión:** 23 de noviembre de 2026  
-**Alcance:** consolidación de los README y archivos de configuración de Frontend, Backend y Base de datos, junto con las reglas del producto confirmadas durante el proyecto. “Confirmado” significa documentado en los repositorios revisados o solicitado expresamente. No se afirma eficacia clínica.
+**Revisión:** 23 de noviembre de 2026. Esta es una lista única consolidada a partir de los README/configuración de los repositorios Frontend, Backend y Base de datos, más las reglas confirmadas del producto. Los créditos son ficticios; no hay dinero real, pagos ni una intervención clínica validada.
 
-## 1. Propósito y límites
+## Lista única de requisitos
 
-El sistema ofrece una página para jugar minijuegos entre personas usando créditos ficticios. Busca ofrecer una alternativa de entretenimiento relacionada con la prevención del juego con dinero real. **No recibe apuestas de dinero real, no procesa pagos y los créditos no son dinero.** No se presenta como tratamiento ni como resultado terapéutico validado.
+| ID | Área | Requisito |
+|---|---|---|
+| R-01 | Cuenta | El visitante podrá registrarse con nombre, Gmail, contraseña y respuesta a “cómo conociste el juego”. |
+| R-02 | Cuenta | El jugador podrá iniciar sesión; las operaciones privadas de la API requerirán autenticación con token. |
+| R-03 | Créditos | Una cuenta nueva recibirá 10.000 créditos ficticios. |
+| R-04 | Créditos | Al cumplirse un ciclo de 24 horas, el jugador podrá reclamar 4.000 créditos; los ciclos omitidos no se acumulan y la recompensa se suma al saldo. |
+| R-05 | Créditos | La aplicación mostrará el saldo del jugador y lo actualizará según las operaciones de retos y partidas. |
+| R-06 | Juegos | El sistema ofrecerá moneda y probabilidad, carrera de rompecabezas y palabra/acertijo. |
+| R-07 | Retos | Las apuestas permitidas serán 100, 300, 800 y 2.000 créditos ficticios; el saldo debe ser suficiente. |
+| R-08 | Retos | El jugador podrá publicar un reto público con juego y apuesta; otro jugador podrá verlo y unirse con la misma apuesta. |
+| R-09 | Retos | Al iniciar el reto se descuentan ambas apuestas; si se cancela antes de comenzar, se devuelve el saldo según el estado del reto. |
+| R-10 | Moneda | Cara y sello tendrán 50 % de probabilidad; la interfaz animará el lanzamiento y mostrará el resultado determinado por el backend. |
+| R-11 | Rompecabezas | Ambos jugadores recibirán el mismo reto visual en tableros separados; gana quien lo complete primero. Los retos proceden del banco de contenido del backend. |
+| R-12 | Palabras | Ambos jugadores recibirán el mismo acertijo y responderán por separado; se mostrarán espacios según la longitud de la respuesta. La ronda dura 40 segundos y gana la primera respuesta correcta aceptada por el sistema. El contenido está en español. |
+| R-13 | Palabras | El jugador podrá enviar una pista adicional durante la ronda y ambos participantes podrán verla. |
+| R-14 | Partidas | Al concluir, el ganador recibirá el pozo de ambas apuestas; no hay empate. La interfaz presentará el resultado con efectos visuales y sonoros. |
+| R-15 | Tiempo | Se limitará la actividad a 90 minutos por periodo de 24 horas; el contador corre durante el uso activo, no solo en partidas. Al agotar el tiempo no se podrán iniciar partidas hasta el próximo periodo. |
+| R-16 | Pausa | Tras una partida se ofrecerá una pausa de cinco minutos o la opción de ver un video informativo; la música se pausa durante el video. |
+| R-17 | Video | El frontend permitirá configurar la URL del video informativo. La selección aleatoria de una lista de videos requiere que dicha lista esté configurada. |
+| R-18 | Audio | La interfaz ofrecerá música por minijuego, control de volumen/silencio y efectos sonoros de resultado. |
+| R-19 | Chat | Los participantes podrán intercambiar mensajes de texto durante el reto. |
+| R-20 | Voz | Los participantes podrán usar voz con señalización del backend y WebRTC; la conexión entre redes puede requerir servidores ICE configurados en el frontend. |
+| R-21 | Interacción | El jugador podrá silenciar, bloquear y reportar a otro jugador desde la interacción. |
+| R-22 | Reportes | Backend guardará reportes y bloqueos para su gestión. El frontend actual no ofrece panel de administración de reportes. |
+| R-23 | Conexión | El frontend mostrará el estado de conexión con el servidor y permitirá reintentar cuando el backend tarde en responder. |
+| R-24 | Interfaz | La interfaz se adaptará a teléfonos y computadores. |
+| R-25 | Validación | Backend validará nombre de hasta 80 caracteres, correo válido, contraseña entre 8 y 120 caracteres y respuesta de cómo conoció el juego de hasta 300 caracteres. |
+| R-26 | Persistencia | MongoDB conservará cuentas y estado de créditos y actividad de cada jugador. |
+| R-27 | Persistencia | MongoDB conservará retos y estado de partidas, incluidos los datos necesarios para los tres minijuegos. |
+| R-28 | Persistencia | MongoDB conservará mensajes, reportes, bloqueos y registros técnicos de actividad/señalización usados por el backend. Las colecciones identificadas incluyen players, challenges, challenge_messages, player_reports, player_blocks, trigger_logs y rtc_signals. |
+| R-29 | Arquitectura | Solo el backend se conectará a MongoDB; el frontend accederá a los datos mediante la API REST. |
+| R-30 | Repositorio BD | El repositorio de Base de datos mantendrá la configuración local de MongoDB; no contendrá datos reales de jugadores ni un volcado de producción para importar a Atlas. |
+| R-31 | Desarrollo local | Docker Compose iniciará MongoDB 8 con replica set rs0 y volumen persistente mongo-data; el replica set permite las transacciones que usa el backend. |
+| R-32 | Despliegue | El flujo de producción será navegador → frontend Vercel → API backend Render → MongoDB Atlas. |
+| R-33 | Despliegue | VITE_API_URL configurará en el frontend la URL pública del backend y APP_CORS_ALLOWED_ORIGIN permitirá el origen del frontend en el backend. |
+| R-34 | Seguridad | MONGODB_URI y APP_JWT_SECRET serán secretos configurados en Render; no se incluirán en frontend, Wiki ni GitHub. |
+| R-35 | Configuración | VITE_INFORMATIVE_VIDEO_URL y VITE_WEBRTC_ICE_SERVERS son configuración visible al navegador y no deberán contener secretos. |
+| R-36 | Contenido | Backend dispondrá de game-content/puzzles.tsv y game-content/word-prompts.tsv en ejecución; APP_GAME_CONTENT_DIR podrá indicar la ruta. |
+| R-37 | Atlas | Atlas tendrá un usuario de base de datos autorizado y reglas de red que permitan la conexión del backend en Render. |
+| R-38 | Conexión BD | Desarrollo local usará mongodb://localhost:27017/simulador?replicaSet=rs0; Render usará la URI de Atlas, nunca localhost. |
 
-## 2. Requisitos funcionales
+## Tecnologías verificadas
 
-| ID | Requisito |
-|---|---|
-| RF-01 | La persona podrá crear una cuenta con nombre, Gmail, contraseña y respuesta a “cómo conociste el juego”. |
-| RF-02 | La persona registrada podrá iniciar sesión y consultar su cuenta mediante autenticación con token. La API protege las operaciones privadas. |
-| RF-03 | Una cuenta nueva recibirá 10.000 créditos ficticios. |
-| RF-04 | Al cumplirse un ciclo de 24 horas, el jugador podrá reclamar 4.000 créditos diarios. Los ciclos omitidos no se acumulan; la recompensa se suma al saldo. |
-| RF-05 | La aplicación mostrará el saldo y lo actualizará después de las operaciones de retos y partidas. |
-| RF-06 | El jugador podrá seleccionar moneda y probabilidad, carrera de rompecabezas o palabra/acertijo. |
-| RF-07 | Las apuestas permitidas serán 100, 300, 800 y 2.000 créditos ficticios. El jugador debe tener saldo suficiente. |
-| RF-08 | El jugador podrá publicar un reto público indicando juego y apuesta. Otro jugador podrá consultar los retos disponibles y unirse con la misma apuesta. |
-| RF-09 | Al iniciar el reto se descuentan las apuestas de ambos jugadores. Si el reto se cancela antes de empezar, se devuelve el saldo descontado según el estado de la partida. |
-| RF-10 | En moneda, cara y sello tienen 50 % de probabilidad. La interfaz anima el lanzamiento y presenta el resultado determinado por el backend. |
-| RF-11 | En rompecabezas, ambos jugadores reciben el mismo reto visual en tableros separados. La interfaz presenta el avance de ambos y gana quien lo completa primero. El contenido procede del banco de rompecabezas del backend. |
-| RF-12 | En palabra/acertijo, ambos reciben la misma pista y envían respuestas por separado. La interfaz representa con espacios la longitud de la respuesta. La ronda dura 40 segundos y gana la primera respuesta correcta aceptada por el sistema. El contenido y las respuestas están en español. |
-| RF-13 | El jugador podrá enviar una pista adicional durante la ronda de palabra; la pista se comparte con ambos participantes. |
-| RF-14 | Al concluir una partida, el ganador recibe el pozo de las dos apuestas. No hay empate. La interfaz presenta el resultado con efectos visuales y sonoros. |
-| RF-15 | La actividad diaria tiene un máximo de 90 minutos por periodo de 24 horas. El contador corre durante el uso activo de la aplicación, no solo durante una partida. Al alcanzar el límite, no se permiten nuevas partidas hasta el siguiente periodo. |
-| RF-16 | Después de una partida, la aplicación ofrece una pausa de cinco minutos o la opción de ver un video informativo. La música del juego se pausa durante el video. |
-| RF-17 | La aplicación permite configurar el video informativo mediante una URL en el frontend. La selección aleatoria de una lista concreta de videos no se considera confirmada por el README. |
-| RF-18 | La interfaz ofrece música por minijuego, ajuste de volumen y silencio, y efectos sonoros de resultado. |
-| RF-19 | Los participantes podrán intercambiar mensajes de texto durante el reto. |
-| RF-20 | Los participantes podrán usar voz mediante señalización de la API y WebRTC. La conexión entre redes requiere configuración ICE pública en el frontend. |
-| RF-21 | El jugador podrá silenciar, bloquear o reportar a otro jugador desde la interacción. |
-| RF-22 | El sistema guardará reportes y bloqueos para que el backend los gestione. La interfaz actual no incluye una vista de administración de reportes. |
-| RF-23 | La aplicación mostrará el estado de conexión con el servidor y permitirá reintentar la consulta cuando el backend tarde en responder. |
-| RF-24 | La interfaz se adaptará a computadoras y teléfonos. |
-| RF-25 | El backend valida los datos de cuenta: nombre de hasta 80 caracteres, correo electrónico válido, contraseña entre 8 y 120 caracteres y respuesta a cómo conoció el juego de hasta 300 caracteres. |
+- **Frontend:** React 19.3, JavaScript, Vite 7.3.8, ESLint 9, CSS adaptable, HTTP/REST y WebRTC; Vercel.
+- **Backend:** Java 25, Spring Boot 4.1.2, Spring Web MVC, Spring Security, validación, Spring Data MongoDB, Maven Wrapper y Docker; Render.
+- **Base de datos:** MongoDB 8.0, Docker Compose y replica set rs0 local; MongoDB Atlas en producción.
 
-## 3. Requisitos de datos y persistencia
+## API de referencia
 
-| ID | Requisito |
-|---|---|
-| RD-01 | MongoDB almacena las cuentas y el estado de créditos y actividad del jugador. |
-| RD-02 | MongoDB almacena retos y estado de partidas, incluidos los datos necesarios para moneda, rompecabezas y palabra. |
-| RD-03 | MongoDB almacena mensajes del reto, reportes, bloqueos y registros técnicos de actividad/señalización usados por el backend. |
+La API documenta operaciones de registro e inicio de sesión (/api/auth/register, /api/auth/login), perfil/recompensa (/api/auth/me, /api/auth/daily-reward/claim), actividad (/api/auth/activity/pulse) y retos (/api/challenges/...). También contempla mensajes, voz, reportes y bloqueos. Las rutas completas están en los controladores y la colección Postman del Backend.
 
-Las colecciones/documentos identificados en el backend son players, challenges, challenge_messages, player_reports, player_blocks, trigger_logs y rtc_signals. El backend crea o actualiza los documentos; no se incluyen datos reales en el repositorio.
-| RD-04 | El backend es el único componente que se conecta a MongoDB. El frontend consulta y modifica datos a través de la API REST. |
-| RD-05 | El repositorio de Base de datos contiene configuración local de MongoDB en compose.yaml; no contiene datos de jugadores ni un volcado que haya que importar a Atlas. |
-| RD-06 | En desarrollo, MongoDB 8 se inicia con Docker Compose y replica set rs0; el volumen mongo-data conserva datos locales. La aplicación usa transacciones, por lo que se requiere replica set. |
+## Límites documentados
 
-## 4. Integración y despliegue
+No se especifican metas cuantitativas de rendimiento, disponibilidad, respaldo/retención de datos ni recuperación de contraseña. La señalización de voz no garantiza conexión WebRTC entre redes sin configuración ICE. La configuración local de Base de datos no crea ni administra el cluster Atlas.
 
-| ID | Requisito |
-|---|---|
-| RI-01 | Flujo de producción: navegador → frontend en Vercel → API REST del backend en Render → MongoDB Atlas. |
-| RI-02 | El frontend configura VITE_API_URL con la dirección pública del backend. El backend configura APP_CORS_ALLOWED_ORIGIN con el origen del frontend. |
-| RI-03 | MONGODB_URI y APP_JWT_SECRET se configuran como secretos del backend en Render; no se guardan en el frontend ni en GitHub. |
-| RI-04 | El frontend puede configurar VITE_INFORMATIVE_VIDEO_URL y VITE_WEBRTC_ICE_SERVERS; son valores visibles para el navegador y no deben contener secretos. |
-| RI-05 | El backend carga game-content/puzzles.tsv y game-content/word-prompts.tsv; los archivos deben estar disponibles en el despliegue y la ruta puede configurarse con APP_GAME_CONTENT_DIR. |
-| RI-06 | MongoDB Atlas debe permitir conexiones de red desde Render y tener un usuario de base de datos autorizado para la aplicación. |
-| RI-07 | MongoDB local usa mongodb://localhost:27017/simulador?replicaSet=rs0. En Render se usa la URI de Atlas, nunca localhost. |
+## Fuentes
 
-## 5. Tecnologías verificadas
+- [README Frontend](https://github.com/Cristian-jimenez-creator/ADICCION-AL-CASINO-WEB-FRONTEND/blob/main/README.md)
+- [README Backend](https://github.com/Cristian-jimenez-creator/ADICCION-AL-CASINO-WEB-BACKEND/blob/main/README.md)
+- [README Base de datos](https://github.com/Cristian-jimenez-creator/ADICCION-AL-CASINO-WEB-BASE-DE-DATOS/blob/main/README.md)
 
-- **Frontend:** React 19.3, JavaScript, Vite 7.3.8, ESLint 9, CSS adaptable, HTTP/REST y WebRTC; despliegue en Vercel.
-- **Backend:** Java 25, Spring Boot 4.1.2, Spring Web MVC, Spring Security, validación y Spring Data MongoDB; Maven Wrapper y Docker; despliegue en Render.
-- **Base de datos:** MongoDB 8.0; Docker Compose para desarrollo local con replica set rs0; MongoDB Atlas para producción.
-
-## 6. API de referencia
-
-El backend documenta rutas para registro e inicio de sesión (/api/auth/register, /api/auth/login), perfil y recompensa (/api/auth/me, /api/auth/daily-reward/claim), actividad (/api/auth/activity/pulse) y retos (/api/challenges/...). También ofrece operaciones de mensajes, voz, reportes y bloqueos. Los métodos y rutas concretos se mantienen en los controladores y la colección Postman del repositorio Backend.
-
-## 7. Restricciones y aspectos no especificados
-
-- No hay dinero real, depósitos, retiros ni pagos.
-- No existe un panel de administración en el frontend actual; no se documenta como función disponible.
-- Los README consultados no especifican metas cuantitativas de rendimiento, disponibilidad, respaldo/retención ni recuperación de contraseña.
-- La señalización de voz no garantiza que WebRTC conecte entre redes: depende de la configuración ICE.
-- El repositorio de Base de datos no crea ni configura el cluster de Atlas; Atlas se administra externamente.
-- La lista y selección aleatoria de videos solo se considerará confirmada cuando esté configurada en el frontend desplegado.
-
-## 8. Fuentes revisadas
-
-- [README del Frontend](https://github.com/Cristian-jimenez-creator/ADICCION-AL-CASINO-WEB-FRONTEND/blob/main/README.md)
-- [README del Backend](https://github.com/Cristian-jimenez-creator/ADICCION-AL-CASINO-WEB-BACKEND/blob/main/README.md)
-- [README de Base de datos](https://github.com/Cristian-jimenez-creator/ADICCION-AL-CASINO-WEB-BASE-DE-DATOS/blob/main/README.md)
-
-> Seguridad: no publiques contraseñas, cadenas de conexión ni secretos en esta Wiki. MONGODB_URI y APP_JWT_SECRET deben configurarse solo en Render. La versión anterior de esta página contenía datos de conexión, ya retirados; si la contraseña sigue activa, rótala en Atlas.
+> No publiques contraseñas ni URI de conexión aquí. La página anterior tenía una credencial expuesta y ya fue retirada; si todavía está activa, cámbiala en Atlas.
