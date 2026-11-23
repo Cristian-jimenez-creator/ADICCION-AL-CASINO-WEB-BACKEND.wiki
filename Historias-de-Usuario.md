@@ -1,223 +1,158 @@
 # Historias de usuario — Simulador web con créditos ficticios
 
-## Base y criterio
+**Revisión:** 23 de noviembre de 2026  
+Estas historias corresponden a la especificación [REquerimientos](REquerimientos). Se basan en el funcionamiento documentado en los tres repositorios y en las reglas del producto confirmadas. Los créditos son ficticios; no hay dinero real ni pagos.
 
-- **Base:** requisitos confirmados por la persona solicitante en la conversación y consolidados en la especificación del proyecto.
-- **Criterio:** las historias describen únicamente comportamientos confirmados. Las decisiones que aún faltan se señalan como **Por definir**; no se presuponen tecnologías, resultados clínicos ni reglas adicionales.
-- **Alcance económico:** las apuestas usan créditos ficticios; el proyecto no contempla dinero real.
+## Épica 1: Cuenta, saldo y límites
 
-## Épica 1: Registro y créditos
-
-### HU-01 — Registrarme
-
-**Como** persona que quiere usar el simulador, **quiero** crear una cuenta con mi nombre, cuenta de Gmail, contraseña y cómo conocí el juego, **para** ingresar a la página como jugador.
+### HU-01 — Crear cuenta e ingresar
+**Como** visitante, **quiero** registrarme con nombre, Gmail, contraseña y cómo conocí el juego, y luego iniciar sesión, **para** usar el simulador.
 
 **Criterios de aceptación**
+- El formulario solicita esos cuatro datos y valida nombre (máximo 80 caracteres), correo válido, contraseña (8–120 caracteres) y respuesta (máximo 300 caracteres).
+- Una cuenta creada permite iniciar sesión; las operaciones privadas de la API requieren autenticación.
+- No se afirma que haya verificación del correo ni recuperación de contraseña; no están documentadas.
 
-- El formulario solicita nombre, cuenta de Gmail, contraseña y cómo conoció el juego.
-- Cuando la persona completa el registro, el sistema crea su cuenta.
-- Las reglas de verificación del correo y recuperación de contraseña están **Por definir**.
-
-### HU-02 — Recibir créditos al primer ingreso
-
-**Como** jugador nuevo, **quiero** recibir 10.000 créditos ficticios al ingresar por primera vez, **para** poder participar en los juegos.
+### HU-02 — Recibir créditos ficticios
+**Como** jugador, **quiero** recibir créditos iniciales y una recompensa diaria, **para** participar sin usar dinero real.
 
 **Criterios de aceptación**
+- La cuenta nueva inicia con 10.000 créditos.
+- Al cumplirse un ciclo de 24 horas se pueden reclamar 4.000 créditos, que se suman al saldo.
+- Los ciclos no reclamados no se acumulan. La aplicación refleja la recompensa en el saldo.
 
-- En el primer ingreso del jugador, el sistema acredita 10.000 créditos ficticios.
-- El saldo de créditos no representa dinero real.
-
-### HU-03 — Recibir créditos diarios
-
-**Como** jugador, **quiero** recibir 4.000 créditos ficticios cada 24 horas desde el segundo día, **para** contar con créditos para jugar.
-
-**Criterios de aceptación**
-
-- El periodo de 24 horas comienza con el primer ingreso del jugador.
-- Desde el segundo día, el sistema agrega 4.000 créditos al saldo existente.
-- Los créditos se acumulan y no se ha definido un saldo máximo.
-
-### HU-04 — Consultar mi saldo
-
-**Como** jugador, **quiero** que mi saldo refleje las asignaciones diarias y el resultado de mis partidas, **para** saber cuántos créditos ficticios tengo.
+### HU-03 — Consultar saldo y tiempo disponible
+**Como** jugador, **quiero** ver mis créditos y el tiempo de actividad restante, **para** saber qué puedo hacer en la sesión.
 
 **Criterios de aceptación**
+- El saldo se actualiza al apostar, ganar o perder.
+- Se contabilizan hasta 90 minutos por periodo de 24 horas durante el uso activo de la aplicación, no solo durante una partida.
+- Al llegar al límite, el sistema impide comenzar nuevas partidas hasta el siguiente periodo.
 
-- El saldo conserva las asignaciones diarias acumuladas.
-- El saldo refleja créditos apostados, ganados o perdidos según las reglas confirmadas de la partida.
+## Épica 2: Retos y minijuegos
 
-## Épica 2: Retos y partidas
-
-### HU-05 — Elegir un juego y una apuesta
-
-**Como** jugador, **quiero** seleccionar uno de los tres juegos y una apuesta disponible, **para** crear o aceptar un reto.
-
-**Criterios de aceptación**
-
-- La página ofrece moneda y probabilidad, carrera de rompecabezas y palabra/acertijo.
-- Las apuestas disponibles son 300, 800 y 2.000 créditos.
-
-### HU-06 — Publicar un reto
-
-**Como** jugador, **quiero** publicar un reto con el juego y la cantidad de créditos elegidos, **para** que otro jugador pueda unirse.
+### HU-04 — Elegir juego y apuesta
+**Como** jugador, **quiero** elegir uno de los tres minijuegos y una apuesta permitida, **para** publicar o aceptar un reto.
 
 **Criterios de aceptación**
+- Están disponibles moneda y probabilidad, carrera de rompecabezas y palabra/acertijo.
+- Las apuestas son 100, 300, 800 y 2.000 créditos; no puedo apostar más que mi saldo.
 
-- El reto visible indica el juego y el importe de la apuesta.
-- El reto queda disponible para que otro jugador pueda verlo y unirse con la misma apuesta.
-- Si todavía no hay rival, el reto puede permanecer esperando.
-
-### HU-07 — Unirme a un reto
-
-**Como** jugador, **quiero** ver el juego y la apuesta de un reto antes de unirme, **para** aceptar el mismo importe que publicó el otro jugador.
+### HU-05 — Publicar y unirme a un reto
+**Como** jugador, **quiero** publicar un reto público o unirme a uno disponible, **para** competir con otra persona.
 
 **Criterios de aceptación**
+- El reto indica el juego y la apuesta.
+- El segundo jugador se une con la misma apuesta.
+- Si aún no hay contrincante, el reto puede quedar en espera.
+- La apuesta se descuenta cuando el reto comienza; si se cancela antes de empezar, se devuelve según el estado del reto.
 
-- Antes de unirse, la página muestra el juego y el importe apostado.
-- Para unirse, el segundo jugador usa la misma cantidad de créditos.
-
-### HU-08 — Descontar o devolver las apuestas según el inicio
-
-**Como** jugador que publica o acepta un reto, **quiero** que los créditos se descuenten cuando la partida va a empezar y se devuelvan si no empieza por las causas definidas, **para** que mi saldo corresponda al estado de la partida.
-
-**Criterios de aceptación**
-
-- Al comenzar la partida, se descuentan las apuestas de ambos jugadores.
-- Si no se une un rival, se cancela el reto o falla la página antes del inicio, se devuelven los créditos.
-- La regla específica de desconexión durante una partida se describe en HU-12.
-
-### HU-09 — Jugar moneda y probabilidad
-
-**Como** jugador, **quiero** elegir cara o sello frente a otro jugador y ver el resultado aleatorio, **para** competir usando la probabilidad definida para la moneda.
+### HU-06 — Jugar moneda
+**Como** participante, **quiero** elegir cara o sello y ver el lanzamiento, **para** conocer visualmente el resultado de la ronda.
 
 **Criterios de aceptación**
+- Cara y sello tienen 50 % de probabilidad.
+- El resultado válido lo determina el backend; la animación muestra ese resultado y después quién ganó.
+- Se reproducen los efectos de sonido configurados.
 
-- Cara y sello tienen cada uno 50 % de probabilidad.
-- El primer jugador que elige toma el lado elegido; el otro recibe el lado restante.
-- El resultado de la moneda determina quién gana.
-
-### HU-10 — Competir en carrera de rompecabezas
-
-**Como** jugador, **quiero** resolver un rompecabezas en mi propio tablero mientras compito con otro jugador que recibe el mismo reto, **para** ganar al terminar primero.
+### HU-07 — Competir en rompecabezas
+**Como** participante, **quiero** resolver mi tablero mientras veo el progreso del contrincante, **para** competir por terminar primero.
 
 **Criterios de aceptación**
+- Ambos reciben el mismo rompecabezas en tableros separados.
+- El ganador es quien completa primero.
+- Los rompecabezas se cargan desde el contenido suministrado al backend. Si falta contenido válido, este minijuego no puede ofrecer sus retos.
 
-- Ambos jugadores reciben el mismo rompecabezas en tableros separados.
-- La página muestra el tablero de cada jugador y el tablero del contrincante.
-- Gana quien termine primero.
-- Una desconexión o fallo técnico durante este juego implica perder los créditos apostados.
-
-### HU-11 — Competir en palabra o acertijo
-
-**Como** jugador, **quiero** recibir el mismo reto de palabra o acertijo que mi contrincante y enviar mi respuesta, **para** competir por ser el primero en responder correctamente.
+### HU-08 — Competir en palabra o acertijo
+**Como** participante, **quiero** recibir una pista compartida y responder, **para** intentar acertar antes que el otro jugador.
 
 **Criterios de aceptación**
+- Ambos reciben la misma pista; cada uno responde en su espacio.
+- Se muestran espacios según la longitud de la respuesta y el contenido está en español.
+- La ronda tiene 40 segundos y gana la primera respuesta correcta recibida por el sistema.
+- El jugador puede enviar una pista adicional y ambos participantes la ven.
+- Las preguntas y respuestas se cargan desde el contenido de palabras del backend.
 
-- Los dos jugadores reciben el mismo reto y escriben su respuesta en espacios separados.
-- El máximo para responder es de 35 segundos.
-- Gana la primera respuesta correcta que recibe el sistema.
-- Si nadie acierta, la partida continúa hasta que haya un ganador.
-
-### HU-12 — Aplicar el resultado de la partida
-
-**Como** jugador, **quiero** que el sistema refleje las apuestas según el resultado de la partida, **para** que el ganador reciba los créditos correspondientes.
-
-**Criterios de aceptación**
-
-- El ganador recibe las apuestas de ambos jugadores.
-- Si un jugador se desconecta durante una partida, pierde los créditos que apostó.
-- No hay empate.
-
-### HU-13 — Continuar jugando
-
-**Como** jugador que terminó una partida, **quiero** poder elegir si publico o acepto otro reto, **para** continuar con otra partida si así lo decido.
+### HU-09 — Aplicar el resultado
+**Como** participante, **quiero** que el saldo se ajuste de acuerdo con el resultado, **para** que el pozo se entregue correctamente.
 
 **Criterios de aceptación**
+- Al comenzar, se descuentan ambas apuestas.
+- El ganador recibe el pozo de las dos apuestas; no hay empate.
+- La interfaz presenta una animación y un sonido de resultado. Son efectos visuales; el resultado depende de la lógica del juego.
 
-- El jugador puede optar por continuar.
-- Para la nueva partida elige de nuevo uno de los juegos y una apuesta disponible.
+## Épica 3: Comunicación y seguridad entre jugadores
 
-## Épica 3: Comunicación y reportes
-
-### HU-14 — Comunicarme con el otro jugador
-
-**Como** jugador, **quiero** comunicarme con mi contrincante mediante chat de texto o de voz, **para** interactuar durante la experiencia.
-
-**Criterios de aceptación**
-
-- La página contempla chat de texto y chat de voz entre jugadores.
-- Detalles de conexión, disponibilidad y moderación del chat están **Por definir**.
-
-### HU-15 — Silenciar o bloquear a otro jugador
-
-**Como** jugador, **quiero** poder silenciar o bloquear a otro jugador en el chat de texto y voz, **para** controlar esa interacción.
+### HU-10 — Conversar durante el reto
+**Como** participante, **quiero** comunicarme por texto o voz, **para** interactuar durante la partida.
 
 **Criterios de aceptación**
+- El chat de texto intercambia mensajes asociados al reto.
+- La voz usa señalización del backend y WebRTC.
+- Para conectar dispositivos en distintas redes puede requerirse configurar ICE en el frontend; que la señalización responda no garantiza por sí sola que el audio conecte.
 
-- La opción de silenciar está disponible para texto y voz.
-- La opción de bloquear está disponible para texto y voz.
-- Los efectos detallados de bloquear sobre partidas ya iniciadas están **Por definir**.
-
-### HU-16 — Reportar a otro jugador
-
-**Como** jugador, **quiero** reportar a otro jugador desde la interacción de texto o voz, **para** que el reporte pueda ser consultado por el administrador.
+### HU-11 — Silenciar o bloquear
+**Como** jugador, **quiero** silenciar o bloquear a otro jugador, **para** controlar la interacción.
 
 **Criterios de aceptación**
+- La interfaz ofrece controles de silenciar y bloquear.
+- La decisión se guarda/gestiona mediante el backend.
+- El efecto sobre partidas ya iniciadas no se especifica en la documentación consultada.
 
-- La opción de reportar está disponible para interacciones de texto y voz.
-- El reporte se envía a una base de datos.
-- El administrador dispone de un apartado o vista donde consultar reportes.
-- Los campos del reporte y el proceso de atención están **Por definir**.
-
-## Épica 4: Límites y apoyos
-
-### HU-17 — Respetar el límite diario de juego
-
-**Como** jugador, **quiero** que la página controle mi tiempo de juego, **para** que no pueda jugar más de 90 minutos por cada periodo de 24 horas.
+### HU-12 — Reportar una interacción
+**Como** jugador, **quiero** reportar a otro jugador, **para** que el backend registre el reporte.
 
 **Criterios de aceptación**
+- El reporte se envía y persiste en MongoDB.
+- La interfaz actual no proporciona un panel administrativo para revisar reportes; no se incluye esa pantalla como capacidad disponible.
 
-- El sistema contabiliza el tiempo de juego del jugador dentro de cada periodo de 24 horas.
-- Al alcanzar 90 minutos, muestra un aviso de que terminó el tiempo.
-- Al alcanzar el límite, impide iniciar nuevas partidas hasta el siguiente periodo.
-- La zona horaria del periodo no está definida.
+## Épica 4: Pausa, contenido y experiencia
 
-### HU-18 — Ver el video informativo al terminar una partida
-
-**Como** jugador, **quiero** que al terminar una partida se me ofrezca el video informativo relacionado con los daños de los juegos de azar, **para** tener acceso a ese contenido.
+### HU-13 — Tomar una pausa al terminar
+**Como** jugador que termina una partida, **quiero** ver una pausa de cinco minutos o un video informativo, **para** decidir cuándo volver a jugar.
 
 **Criterios de aceptación**
+- Al terminar se muestra el descanso de cinco minutos y la opción de video informativo configurado.
+- La música se pausa mientras se reproduce el video.
+- El comportamiento exacto de selección aleatoria de varios videos solo aplica si esa lista está configurada en el frontend.
 
-- La página ofrece el video al terminar cada partida.
-- No es obligatorio verlo completo.
-- El video específico está **Por definir**.
-
-### HU-19 — Tomar un descanso de cinco minutos
-
-**Como** jugador, **quiero** tener un descanso de cinco minutos después de una partida, **para** respirar antes de continuar.
+### HU-14 — Ajustar música y sonidos
+**Como** jugador, **quiero** ajustar o silenciar la música y escuchar efectos de resultado, **para** controlar el audio de la experiencia.
 
 **Criterios de aceptación**
+- La interfaz ofrece control de volumen y silencio.
+- La música cambia según el minijuego y puede pausarse para el video.
+- Los sonidos de ganar o perder acompañan la presentación del resultado.
 
-- Después de cada partida se ofrece un descanso de cinco minutos antes de continuar jugando.
-- Si el jugador ve completo el video informativo, el descanso se cancela automáticamente y puede continuar sin esperar el tiempo restante.
-- Si el jugador no ve el video completo, se mantiene el descanso de cinco minutos.
-
-### HU-20 — Registrar voluntariamente un desencadenante
-
-**Como** jugador, **quiero** registrar voluntariamente qué me ocurría cuando sentí ganas de jugar y qué hice después, **para** dejar constancia de mi experiencia.
+### HU-15 — Usar la aplicación en diferentes pantallas
+**Como** jugador, **quiero** que las pantallas de cuenta, retos y partidas se adapten a teléfono y computador, **para** usar el simulador desde ambos.
 
 **Criterios de aceptación**
+- La interfaz es adaptable y conserva las acciones de juego en móvil y escritorio.
+- Después de publicar cambios, el navegador puede necesitar actualizar recursos almacenados en caché.
 
-- El registro es voluntario.
-- El registro ofrece estas preguntas: “¿Qué estaba pasando justo antes de que sintieras ganas de jugar?”, “¿Qué sentías o pensabas?”, “¿Qué tan fuerte era el impulso?”, “¿Qué hiciste después?”, “¿Algo te ayudó?” y “¿Sientes que este juego te ayuda?”.
-- El formato de respuesta y el lugar de la página desde donde se abre están **Por definir**.
+## Épica 5: Operación técnica que sostiene las historias
 
-## Decisiones todavía por definir
+### HU-16 — Guardar la información de la aplicación
+**Como** equipo del proyecto, **quiero** que el backend guarde cuentas, saldo, retos, partidas, mensajes, reportes y bloqueos en MongoDB, **para** conservar el estado del simulador.
 
-- Verificación del correo y recuperación de cuenta.
-- Formato de respuesta y ubicación del registro voluntario.
-- Contenido seleccionado para el video informativo.
-- Zona horaria para contar los periodos de 24 horas.
-- Detalles de implementación del chat, privacidad y retención de datos.
-- Campos y proceso de atención de los reportes.
-- Efectos de bloquear a alguien en una partida que ya comenzó.
+**Criterios de aceptación**
+- El frontend se comunica solo con la API REST; el backend es el único que accede a MongoDB.
+- El repositorio de Base de datos ofrece MongoDB 8 local con Docker Compose y replica set rs0 para desarrollo.
+- La configuración local no contiene datos de producción; Atlas es el almacenamiento de producción y se conecta mediante secreto de Render.
+
+### HU-17 — Mantener conectados los componentes
+**Como** equipo del proyecto, **quiero** configurar las direcciones y credenciales por entorno, **para** desplegar el frontend, backend y base de datos por separado.
+
+**Criterios de aceptación**
+- El flujo es navegador → Vercel → API en Render → MongoDB Atlas.
+- VITE_API_URL y APP_CORS_ALLOWED_ORIGIN apuntan a los dominios correspondientes.
+- MONGODB_URI y APP_JWT_SECRET se mantienen como secretos en Render; no se publican en la Wiki ni en el frontend.
+- El backend tiene disponibles sus archivos TSV de rompecabezas y palabras en el despliegue.
+
+## Referencias
+
+- [Requisitos consolidados](REquerimientos)
+- [README Frontend](https://github.com/Cristian-jimenez-creator/ADICCION-AL-CASINO-WEB-FRONTEND/blob/main/README.md)
+- [README Backend](https://github.com/Cristian-jimenez-creator/ADICCION-AL-CASINO-WEB-BACKEND/blob/main/README.md)
+- [README Base de datos](https://github.com/Cristian-jimenez-creator/ADICCION-AL-CASINO-WEB-BASE-DE-DATOS/blob/main/README.md)
