@@ -35,6 +35,7 @@ El sistema ofrece una página para jugar minijuegos entre personas usando crédi
 | RF-22 | El sistema guardará reportes y bloqueos para que el backend los gestione. La interfaz actual no incluye una vista de administración de reportes. |
 | RF-23 | La aplicación mostrará el estado de conexión con el servidor y permitirá reintentar la consulta cuando el backend tarde en responder. |
 | RF-24 | La interfaz se adaptará a computadoras y teléfonos. |
+| RF-25 | El backend valida los datos de cuenta: nombre de hasta 80 caracteres, correo electrónico válido, contraseña entre 8 y 120 caracteres y respuesta a cómo conoció el juego de hasta 300 caracteres. |
 
 ## 3. Requisitos de datos y persistencia
 
@@ -43,6 +44,8 @@ El sistema ofrece una página para jugar minijuegos entre personas usando crédi
 | RD-01 | MongoDB almacena las cuentas y el estado de créditos y actividad del jugador. |
 | RD-02 | MongoDB almacena retos y estado de partidas, incluidos los datos necesarios para moneda, rompecabezas y palabra. |
 | RD-03 | MongoDB almacena mensajes del reto, reportes, bloqueos y registros técnicos de actividad/señalización usados por el backend. |
+
+Las colecciones/documentos identificados en el backend son players, challenges, challenge_messages, player_reports, player_blocks, trigger_logs y rtc_signals. El backend crea o actualiza los documentos; no se incluyen datos reales en el repositorio.
 | RD-04 | El backend es el único componente que se conecta a MongoDB. El frontend consulta y modifica datos a través de la API REST. |
 | RD-05 | El repositorio de Base de datos contiene configuración local de MongoDB en compose.yaml; no contiene datos de jugadores ni un volcado que haya que importar a Atlas. |
 | RD-06 | En desarrollo, MongoDB 8 se inicia con Docker Compose y replica set rs0; el volumen mongo-data conserva datos locales. La aplicación usa transacciones, por lo que se requiere replica set. |
